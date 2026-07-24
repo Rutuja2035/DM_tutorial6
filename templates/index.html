@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineMatch AI - Smart Movie Recommendation System</title>
+    <meta name="description" content="AI-Powered Movie Recommendation System using Collaborative Filtering, Content-Based TF-IDF, and Hybrid Algorithms.">
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <!-- Main App Wrapper -->
+    <div class="app-container">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-clapperboard logo-icon"></i>
+                <div class="brand-text">
+                    <h2>CineMatch<span>.AI</span></h2>
+                    <span class="badge-v">ML Engine v2.0</span>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <button class="nav-item active" data-tab="recommendations">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> For You
+                </button>
+                <button class="nav-item" data-tab="browse">
+                    <i class="fa-solid fa-film"></i> Browse & Rate
+                </button>
+                <button class="nav-item" data-tab="my-ratings">
+                    <i class="fa-solid fa-star"></i> My Ratings <span class="badge-count" id="user-rating-count">0</span>
+                </button>
+                <button class="nav-item" data-tab="analytics">
+                    <i class="fa-solid fa-chart-line"></i> Engine Evaluation
+                </button>
+            </nav>
+
+            <div class="algorithm-control-box">
+                <h4><i class="fa-solid fa-sliders"></i> Algorithm Config</h4>
+                
+                <div class="control-group">
+                    <label for="algo-mode">Engine Mode</label>
+                    <select id="algo-mode" class="custom-select">
+                        <option value="hybrid">✨ Hybrid Ensemble</option>
+                        <option value="content">🏷️ Content-Based (TF-IDF)</option>
+                        <option value="collaborative">👥 Collaborative Filtering</option>
+                        <option value="popular">🔥 Top Trending</option>
+                    </select>
+                </div>
+
+                <div class="control-group" id="alpha-slider-group">
+                    <div class="slider-header">
+                        <label for="alpha-weight">Hybrid Blend Ratio</label>
+                        <span id="alpha-val-display">50% Collab / 50% Content</span>
+                    </div>
+                    <input type="range" id="alpha-weight" min="0" max="1" step="0.1" value="0.5" class="custom-range">
+                </div>
+            </div>
+
+            <div class="user-status-card">
+                <div class="user-avatar">
+                    <i class="fa-solid fa-user-astronaut"></i>
+                </div>
+                <div class="user-info">
+                    <h5>Active User Session</h5>
+                    <p id="user-rating-status">Rate 3+ movies for personalized picks</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- Top Header & Search Bar -->
+            <header class="top-header">
+                <div class="search-container">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="search-input" placeholder="Search movies by title, genre, or keyword..." autocomplete="off">
+                    <div class="search-results-dropdown hidden" id="search-dropdown"></div>
+                </div>
+
+                <div class="header-actions">
+                    <button class="btn btn-outline" id="btn-refresh-recs">
+                        <i class="fa-solid fa-rotate"></i> Recalculate
+                    </button>
+                    <button class="btn btn-primary" id="btn-quick-rate">
+                        <i class="fa-solid fa-plus"></i> Rate Movie
+                    </button>
+                </div>
+            </header>
+
+            <!-- Dynamic Genre Filter Chips -->
+            <div class="genre-chips-wrapper">
+                <span class="chips-label"><i class="fa-solid fa-filter"></i> Genres:</span>
+                <div class="genre-chips" id="genre-chips-container">
+                    <button class="chip active" data-genre="All">All</button>
+                </div>
+            </div>
+
+            <!-- TAB 1: Recommendations -->
+            <section class="tab-content active" id="tab-recommendations">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">Personalized Recommendation Feed</h2>
+                        <p class="section-subtitle" id="recommendation-subtitle">AI-generated recommendations calculated from user rating matrices & TF-IDF genre vectors.</p>
+                    </div>
+                    <div class="feed-badge" id="feed-engine-badge">Hybrid Algorithm</div>
+                </div>
+
+                <!-- Movies Grid -->
+                <div class="movies-grid" id="recommendations-grid">
+                    <div class="loading-spinner">
+                        <div class="spinner"></div>
+                        <p>Computing similarity matrices...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: Browse Catalog -->
+            <section class="tab-content" id="tab-browse">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">Movie Catalog & Rating Station</h2>
+                        <p class="section-subtitle">Browse full catalog and add your 1-5 star ratings to train your personal profile.</p>
+                    </div>
+                </div>
+
+                <div class="movies-grid" id="browse-grid"></div>
+            </section>
+
+            <!-- TAB 3: My Rated Movies -->
+            <section class="tab-content" id="tab-my-ratings">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">My Rating History</h2>
+                        <p class="section-subtitle">Movies you have rated so far. Update or remove ratings anytime.</p>
+                    </div>
+                </div>
+
+                <div class="movies-grid" id="my-ratings-grid"></div>
+            </section>
+
+            <!-- TAB 4: Engine Analytics -->
+            <section class="tab-content" id="tab-analytics">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">Engine Evaluation & Model Benchmarks</h2>
+                        <p class="section-subtitle">Real-time validation metrics for Collaborative Filtering & Matrix Factorization.</p>
+                    </div>
+                </div>
+
+                <div class="metrics-grid">
+                    <div class="metric-card glow-purple">
+                        <div class="metric-icon"><i class="fa-solid fa-bullseye"></i></div>
+                        <div class="metric-data">
+                            <span class="metric-value" id="metric-rmse">0.8542</span>
+                            <span class="metric-label">RMSE (Root Mean Square Error)</span>
+                        </div>
+                    </div>
+
+                    <div class="metric-card glow-blue">
+                        <div class="metric-icon"><i class="fa-solid fa-chart-pie"></i></div>
+                        <div class="metric-data">
+                            <span class="metric-value" id="metric-mae">0.6420</span>
+                            <span class="metric-label">MAE (Mean Absolute Error)</span>
+                        </div>
+                    </div>
+
+                    <div class="metric-card glow-green">
+                        <div class="metric-icon"><i class="fa-solid fa-award"></i></div>
+                        <div class="metric-data">
+                            <span class="metric-value" id="metric-precision">84%</span>
+                            <span class="metric-label">Precision@5 Accuracy</span>
+                        </div>
+                    </div>
+
+                    <div class="metric-card glow-pink">
+                        <div class="metric-icon"><i class="fa-solid fa-database"></i></div>
+                        <div class="metric-data">
+                            <span class="metric-value" id="metric-coverage">94.2%</span>
+                            <span class="metric-label">Catalog Coverage</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="architecture-details-card">
+                    <h3><i class="fa-solid fa-cubes"></i> System Pipeline Overview</h3>
+                    <div class="pipeline-steps">
+                        <div class="step-box">
+                            <span class="step-num">01</span>
+                            <h4>Data Processing</h4>
+                            <p>Parses MovieLens ratings & metadata. Constructs User-Item Sparse Matrix.</p>
+                        </div>
+                        <div class="step-box">
+                            <span class="step-num">02</span>
+                            <h4>Content TF-IDF</h4>
+                            <p>Extracts TF-IDF genre feature vectors & computes Cosine Similarity.</p>
+                        </div>
+                        <div class="step-box">
+                            <span class="step-num">03</span>
+                            <h4>SVD Factorization</h4>
+                            <p>Truncated SVD matrix decomposition for low-rank collaborative predictions.</p>
+                        </div>
+                        <div class="step-box">
+                            <span class="step-num">04</span>
+                            <h4>Ensemble Blending</h4>
+                            <p>Combines collaborative and content scores with dynamic weighting for final output.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Rating Modal -->
+    <div class="modal-overlay hidden" id="rating-modal">
+        <div class="modal-card">
+            <button class="modal-close" id="modal-close-btn">&times;</button>
+            <div class="modal-body">
+                <img id="modal-movie-poster" src="" alt="Movie Poster" class="modal-poster">
+                <div class="modal-details">
+                    <h3 id="modal-movie-title">Movie Title</h3>
+                    <p id="modal-movie-genres" class="genre-text">Genres</p>
+                    <div class="rating-picker-container">
+                        <label>Your Rating:</label>
+                        <div class="star-rating" id="star-rating-input">
+                            <i class="fa-star fa-regular" data-value="1"></i>
+                            <i class="fa-star fa-regular" data-value="2"></i>
+                            <i class="fa-star fa-regular" data-value="3"></i>
+                            <i class="fa-star fa-regular" data-value="4"></i>
+                            <i class="fa-star fa-regular" data-value="5"></i>
+                        </div>
+                        <span class="rating-num-label" id="rating-num-label">0.0 Stars</span>
+                    </div>
+                    <div class="modal-actions">
+                        <button class="btn btn-primary btn-full" id="btn-save-rating">Save & Recalculate Recs</button>
+                        <button class="btn btn-danger btn-full hidden" id="btn-remove-rating">Remove Rating</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast hidden" id="toast-notification">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toast-message">Rating saved successfully!</span>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

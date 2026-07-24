@@ -1,0 +1,41 @@
+movieId,title,genres,year,poster
+1,Toy Story (1995),Adventure|Animation|Children|Comedy|Fantasy,1995,https://images.unsplash.com/photo-1534447677768-be436bb09401?w=400&q=80
+2,Jumanji (1995),Adventure|Children|Fantasy,1995,https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=400&q=80
+3,Grumpier Old Men (1995),Comedy|Romance,1995,https://images.unsplash.com/photo-1485846234645-a62644f84728?w=400&q=80
+4,Waiting to Exhale (1995),Comedy|Drama|Romance,1995,https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=400&q=80
+5,Heat (1995),Action|Crime|Thriller,1995,https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=400&q=80
+6,Sabrina (1995),Comedy|Romance,1995,https://images.unsplash.com/photo-1524985069026-dd778a71c7b4?w=400&q=80
+7,Tom and Huck (1995),Adventure|Children,1995,https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=400&q=80
+8,Sudden Death (1995),Action,1995,https://images.unsplash.com/photo-1542204165-65bf26472b9b?w=400&q=80
+9,GoldenEye (1995),Action|Adventure|Thriller,1995,https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&q=80
+10,The American President (1995),Comedy|Drama|Romance,1995,https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=400&q=80
+11,Dracula: Dead and Loving It (1995),Comedy|Horror,1995,https://images.unsplash.com/photo-1509248961158-e54f6934749c?w=400&q=80
+12,Balto (1995),Adventure|Animation|Children,1995,https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=400&q=80
+13,Nixon (1995),Drama,1995,https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&q=80
+14,Cutthroat Island (1995),Action|Adventure|Romance,1995,https://images.unsplash.com/photo-1500462875556-32d8ed273f08?w=400&q=80
+15,Casino (1995),Crime|Drama,1995,https://images.unsplash.com/photo-1518609878373-06d740f60d8b?w=400&q=80
+16,Sense and Sensibility (1995),Drama|Romance,1995,https://images.unsplash.com/photo-1474552226712-ac0f0961a954?w=400&q=80
+17,Four Rooms (1995),Comedy,1995,https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=400&q=80
+18,Ace Ventura: When Nature Calls (1995),Comedy,1995,https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?w=400&q=80
+19,Money Train (1995),Action|Comedy|Crime|Drama|Thriller,1995,https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=400&q=80
+20,Get Shorty (1995),Comedy|Crime|Mystery|Thriller,1995,https://images.unsplash.com/photo-1485846234645-a62644f84728?w=400&q=80
+21,The Matrix (1999),Action|Sci-Fi|Thriller,1999,https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=400&q=80
+22,Inception (2010),Action|Adventure|Sci-Fi|Thriller,2010,https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=400&q=80
+23,Interstellar (2014),Sci-Fi|Adventure|Drama,2014,https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=400&q=80
+24,The Dark Knight (2008),Action|Crime|Drama|IMAX,2008,https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?w=400&q=80
+25,Pulp Fiction (1994),Comedy|Crime|Drama|Thriller,1994,https://images.unsplash.com/photo-1518609878373-06d740f60d8b?w=400&q=80
+26,Forrest Gump (1994),Comedy|Drama|Romance|War,1994,https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=400&q=80
+27,"Shawshank Redemption, The (1994)",Crime|Drama,1994,https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&q=80
+28,Fight Club (1999),Action|Crime|Drama|Thriller,1999,https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=400&q=80
+29,Spirited Away (2001),Adventure|Animation|Fantasy,2001,https://images.unsplash.com/photo-1534447677768-be436bb09401?w=400&q=80
+30,Gladiator (2000),Action|Adventure|Drama,2000,https://images.unsplash.com/photo-1542204165-65bf26472b9b?w=400&q=80
+31,Avengers: Endgame (2019),Action|Adventure|Sci-Fi,2019,https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&q=80
+32,Parasite (2019),Comedy|Drama|Thriller,2019,https://images.unsplash.com/photo-1485846234645-a62644f84728?w=400&q=80
+33,Spider-Man: Into the Spider-Verse (2018),Action|Adventure|Animation|Sci-Fi,2018,https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?w=400&q=80
+34,Whiplash (2014),Drama|Music,2014,https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=400&q=80
+35,La La Land (2016),Comedy|Drama|Music|Romance,2016,https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=400&q=80
+36,The Grand Budapest Hotel (2014),Comedy|Drama,2014,https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=400&q=80
+37,Blade Runner 2049 (2017),Sci-Fi|Mystery|Thriller,2017,https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=400&q=80
+38,Dune (2021),Action|Adventure|Sci-Fi,2021,https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=400&q=80
+39,The Social Network (2010),Drama,2010,https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=400&q=80
+40,Wall-E (2008),Adventure|Animation|Children|Sci-Fi,2008,https://images.unsplash.com/photo-1534447677768-be436bb09401?w=400&q=80
